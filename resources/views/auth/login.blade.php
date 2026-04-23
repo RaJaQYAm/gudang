@@ -143,45 +143,111 @@
                     </div>
                 @endif
 
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> {{ $message }}
+                    </div>
+                @endif
+
                 <div class="demo-info">
                     <strong><i class="fas fa-info-circle"></i> Demo Credentials</strong>
                     <p><strong>Admin:</strong> admin / 123</p>
                     <p><strong>User:</strong> user / 123</p>
                 </div>
 
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
+                <ul class="nav nav-tabs" id="authTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">Login</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">Register</button>
+                    </li>
+                </ul>
 
-                    <div class="form-group">
-                        <label for="username" class="form-label">Username</label>
-                        <input 
-                            type="text" 
-                            class="form-control @error('username') is-invalid @enderror" 
-                            id="username" 
-                            name="username"
-                            placeholder="Masukkan username"
-                            value="{{ old('username') }}"
-                            required
-                            autofocus
-                        >
+                <div class="tab-content" id="authTabContent">
+                    <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                        <form method="POST" action="{{ route('login') }}">
+                            @csrf
+
+                            <div class="form-group">
+                                <label for="username" class="form-label">Username</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control @error('username') is-invalid @enderror" 
+                                    id="username" 
+                                    name="username"
+                                    placeholder="Masukkan username"
+                                    value="{{ old('username') }}"
+                                    required
+                                    autofocus
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password" class="form-label">Password</label>
+                                <input 
+                                    type="password" 
+                                    class="form-control @error('password') is-invalid @enderror" 
+                                    id="password" 
+                                    name="password"
+                                    placeholder="Masukkan password"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="btn-login">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
                     </div>
 
-                    <div class="form-group">
-                        <label for="password" class="form-label">Password</label>
-                        <input 
-                            type="password" 
-                            class="form-control @error('password') is-invalid @enderror" 
-                            id="password" 
-                            name="password"
-                            placeholder="Masukkan password"
-                            required
-                        >
-                    </div>
+                    <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                        <form method="POST" action="{{ route('register') }}">
+                            @csrf
 
-                    <button type="submit" class="btn-login">
-                        <i class="fas fa-sign-in-alt"></i> Login
-                    </button>
-                </form>
+                            <div class="form-group">
+                                <label for="reg_username" class="form-label">Username</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control @error('username') is-invalid @enderror" 
+                                    id="reg_username" 
+                                    name="username"
+                                    placeholder="Masukkan username"
+                                    value="{{ old('username') }}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg_password" class="form-label">Password</label>
+                                <input 
+                                    type="password" 
+                                    class="form-control @error('password') is-invalid @enderror" 
+                                    id="reg_password" 
+                                    name="password"
+                                    placeholder="Masukkan password"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg_password_confirmation" class="form-label">Konfirmasi Password</label>
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="reg_password_confirmation" 
+                                    name="password_confirmation"
+                                    placeholder="Konfirmasi password"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="btn-login">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

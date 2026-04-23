@@ -14,20 +14,14 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password'])]
 class User extends Authenticatable
 {
+    public $timestamps = false;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-        ];
-    }
+    protected $casts = [
+        'password' => 'hashed',
+    ];
 
     /**
      * Relasi ke transaksi

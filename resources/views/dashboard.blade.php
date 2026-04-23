@@ -50,17 +50,7 @@
     </div>
 
     <div class="row">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Grafik Transaksi (7 Hari Terakhir)</h5>
-                </div>
-                <div class="card-body">
-                    <canvas id="transactionChart"></canvas>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
                     <h5 class="mb-0"><i class="fas fa-info-circle"></i> Informasi Sistem</h5>
@@ -95,6 +85,46 @@
             </div>
         </div>
     </div>
+
+    @if(Auth::user()->role === 'admin')
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-chart-line"></i> Statistik Transaksi (7 Hari Terakhir)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div style="padding: 20px; background-color: #ecf0f1; border-radius: 8px; border-left: 4px solid #3498db;">
+                                <p class="text-muted mb-1"><strong>Total Transaksi</strong></p>
+                                <h3 style="color: #2c3e50; font-weight: bold;">{{ $transaksiStats['total'] }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div style="padding: 20px; background-color: #ecf0f1; border-radius: 8px; border-left: 4px solid #27ae60;">
+                                <p class="text-muted mb-1"><strong>Rata-rata/Hari</strong></p>
+                                <h3 style="color: #2c3e50; font-weight: bold;">{{ $transaksiStats['average'] }}</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div style="padding: 20px; background-color: #ecf0f1; border-radius: 8px; border-left: 4px solid #f39c12;">
+                                <p class="text-muted mb-1"><strong>Tertinggi</strong></p>
+                                <h5 style="color: #2c3e50; font-weight: bold;">{{ $transaksiStats['max'] }} ({{ $transaksiStats['maxDate'] }})</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div style="padding: 20px; background-color: #ecf0f1; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                                <p class="text-muted mb-1"><strong>Terendah</strong></p>
+                                <h5 style="color: #2c3e50; font-weight: bold;">{{ $transaksiStats['min'] }} ({{ $transaksiStats['minDate'] }})</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
 
     <div class="row mt-4">
         <div class="col-12">
@@ -223,7 +253,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @php $transaksis = App\Models\Transaksi::with(['barang', 'user'])->latest()->limit(5)->get(); @endphp
+                            @php $transaksis = App\Models\Transaksi::with(['barang', 'user'])->latest('tanggal_transaksi')->limit(5)->get(); @endphp
                             @forelse ($transaksis as $no => $transaksi)
                                 <tr>
                                     <td>{{ $no + 1 }}</td>
@@ -243,55 +273,4 @@
             </div>
         </div>
     </div>
-
-    <script>
-        // Chart.js - Grafik Transaksi
-        const ctx = document.getElementById('transactionChart').getContext('2d');
-        const chart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: [
-                    @foreach($transaksiData as $data)
-                        '{{ $data['tanggal'] }}',
-                    @endforeach
-                ],
-                datasets: [{
-                    label: 'Jumlah Transaksi',
-                    data: [
-                        @foreach($transaksiData as $data)
-                            {{ $data['count'] }},
-                        @endforeach
-                    ],
-                    backgroundColor: [
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                        'rgba(52, 152, 219, 0.8)',
-                    ],
-                    borderColor: 'rgba(52, 152, 219, 1)',
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            stepSize: 1
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
-                    }
-                }
-            }
-        });
-    </script>
 @endsection

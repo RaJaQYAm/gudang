@@ -65,11 +65,11 @@
                             </tr>
                             <tr>
                                 <td><strong>Dibuat:</strong></td>
-                                <td>{{ $kategori->created_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ optional($kategori->created_at)->format('d-m-Y H:i') ?? '-' }}</td>
                             </tr>
                             <tr>
                                 <td><strong>Diperbarui:</strong></td>
-                                <td>{{ $kategori->updated_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ optional($kategori->updated_at)->format('d-m-Y H:i') ?? '-' }}</td>
                             </tr>
                         </tbody>
                     </table>

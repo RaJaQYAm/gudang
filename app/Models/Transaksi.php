@@ -10,6 +10,8 @@ class Transaksi extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+    
     protected $table = 'transaksi';
 
     protected $fillable = [
@@ -17,9 +19,6 @@ class Transaksi extends Model
         'user_id',
         'jumlah',
         'tanggal_transaksi',
-        'status',
-        'approved_at',
-        'approved_by',
     ];
 
     protected $casts = [

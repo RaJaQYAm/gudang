@@ -75,7 +75,7 @@
                 </div>
                 <div class="card-body" style="max-height: 500px; overflow-y: auto;">
                     @php
-                        $recentTransactions = App\Models\Transaksi::with(['barang', 'user'])->latest()->limit(10)->get();
+                        $recentTransactions = App\Models\Transaksi::with(['barang', 'user'])->latest('tanggal_transaksi')->limit(10)->get();
                     @endphp
                     @forelse($recentTransactions as $transaksi)
                         <div style="padding: 10px 0; border-bottom: 1px solid #eee;">

@@ -88,15 +88,14 @@ class BarangController extends Controller
             return redirect()->route('barang.index')->with('error', 'Barang tidak tersedia atau stok habis!');
         }
 
-        // Buat transaksi dengan status pending (menunggu konfirmasi admin)
+        // Buat transaksi
         Transaksi::create([
             'barang_id' => $barang->id,
             'user_id' => Auth::id(),
             'jumlah' => 1,
             'tanggal_transaksi' => now(),
-            'status' => 'pending',
         ]);
 
-        return redirect()->route('barang.index')->with('success', 'Permintaan pengambilan barang telah dikirim! Menunggu konfirmasi admin.');
+        return redirect()->route('barang.index')->with('success', 'Transaksi barang berhasil dibuat!');
     }
 }

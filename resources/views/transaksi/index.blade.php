@@ -21,9 +21,7 @@
                             <th>Kategori</th>
                             <th>Jumlah</th>
                             <th>User</th>
-                            <th>Status</th>
                             <th>Tanggal Transaksi</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -44,40 +42,11 @@
                                     <span class="badge bg-warning">{{ $transaksi->jumlah }}</span>
                                 </td>
                                 <td>{{ $transaksi->user->username }}</td>
-                                <td>
-                                    @if($transaksi->status === 'pending')
-                                        <span class="badge bg-warning">Menunggu</span>
-                                    @elseif($transaksi->status === 'approved')
-                                        <span class="badge bg-success">Disetujui</span>
-                                    @elseif($transaksi->status === 'rejected')
-                                        <span class="badge bg-danger">Ditolak</span>
-                                    @endif
-                                </td>
                                 <td>{{ $transaksi->tanggal_transaksi->format('d-m-Y H:i:s') }}</td>
-                                <td>
-                                    @if(Auth::user()->role === 'admin' && $transaksi->status === 'pending')
-                                        <form action="{{ route('transaksi.approve', $transaksi->id) }}" method="POST" style="display:inline;">
-                                            @csrf
-                                            <button type="submit" class="btn btn-success btn-sm" title="Setujui transaksi">
-                                                <i class="fas fa-check"></i> Setujui
-                                            </button>
-                                        </form>
-                                        <form action="{{ route('transaksi.reject', $transaksi->id) }}" method="POST" style="display:inline;">
-                                            @csrf
-                                            <button type="submit" class="btn btn-danger btn-sm" title="Tolak transaksi" onclick="return confirm('Yakin tolak transaksi ini?')">
-                                                <i class="fas fa-times"></i> Tolak
-                                            </button>
-                                        </form>
-                                    @elseif($transaksi->status !== 'pending')
-                                        <small class="text-muted">Sudah diproses</small>
-                                    @else
-                                        <small class="text-muted">Menunggu admin</small>
-                                    @endif
-                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center">
+                                <td colspan="6" class="text-center">
                                     <i class="fas fa-inbox" style="font-size: 30px; color: #ccc;"></i><br>
                                     Tidak ada data transaksi
                                 </td>

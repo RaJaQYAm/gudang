@@ -110,11 +110,11 @@
                             </tr>
                             <tr>
                                 <td><strong>Dibuat:</strong></td>
-                                <td>{{ $barang->created_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ optional($barang->created_at)->format('d-m-Y H:i') ?? '-' }}</td>
                             </tr>
                             <tr>
                                 <td><strong>Diperbarui:</strong></td>
-                                <td>{{ $barang->updated_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ optional($barang->updated_at)->format('d-m-Y H:i') ?? '-' }}</td>
                             </tr>
                         </tbody>
                     </table>

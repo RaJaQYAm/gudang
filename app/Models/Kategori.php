@@ -10,6 +10,8 @@ class Kategori extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+    
     protected $table = 'tabel_kategori';
 
     protected $fillable = [

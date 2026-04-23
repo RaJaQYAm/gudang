@@ -17,7 +17,7 @@ class TransaksiController extends Controller
     {
         $transaksis = Transaksi::query()
             ->with(['barang', 'user'])
-            ->latest()
+            ->latest('tanggal_transaksi')
             ->paginate(10);
         
         return view('transaksi.index', compact('transaksis'));
@@ -56,69 +56,8 @@ class TransaksiController extends Controller
             'user_id' => Auth::id(),
             'jumlah' => $validated['jumlah'],
             'tanggal_transaksi' => now(),
-            'status' => 'approved',
-            'approved_at' => now(),
-            'approved_by' => Auth::id(),
         ]);
         
         return redirect()->route('transaksi.index')->with('success', 'Transaksi berhasil dibuat!');
-    }
-
-    /**
-     * Setujui transaksi pengambilan barang
-     */
-    public function approve(Transaksi $transaksi)
-    {
-        // Cek role admin
-        if (Auth::user()->role !== 'admin') {
-            return redirect()->route('transaksi.index')->with('error', 'Anda tidak memiliki akses!');
-        }
-
-        // Cek apakah sudah di-approve
-        if ($transaksi->status !== 'pending') {
-            return redirect()->route('transaksi.index')->with('error', 'Transaksi ini sudah diproses!');
-        }
-
-        // Cek stok barang
-        if ($transaksi->barang->stok < $transaksi->jumlah) {
-            return redirect()->route('transaksi.index')->with('error', 'Stok barang tidak mencukupi untuk disetujui!');
-        }
-
-        // Update transaksi
-        $transaksi->update([
-            'status' => 'approved',
-            'approved_at' => now(),
-            'approved_by' => Auth::id(),
-        ]);
-
-        // Kurangi stok
-        $transaksi->barang->decrement('stok', $transaksi->jumlah);
-
-        return redirect()->route('transaksi.index')->with('success', 'Transaksi berhasil disetujui!');
-    }
-
-    /**
-     * Tolak transaksi pengambilan barang
-     */
-    public function reject(Transaksi $transaksi)
-    {
-        // Cek role admin
-        if (Auth::user()->role !== 'admin') {
-            return redirect()->route('transaksi.index')->with('error', 'Anda tidak memiliki akses!');
-        }
-
-        // Cek apakah sudah di-approve
-        if ($transaksi->status !== 'pending') {
-            return redirect()->route('transaksi.index')->with('error', 'Transaksi ini sudah diproses!');
-        }
-
-        // Update transaksi
-        $transaksi->update([
-            'status' => 'rejected',
-            'approved_at' => now(),
-            'approved_by' => Auth::id(),
-        ]);
-
-        return redirect()->route('transaksi.index')->with('success', 'Transaksi berhasil ditolak!');
     }
 }

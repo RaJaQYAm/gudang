@@ -37,7 +37,7 @@
                                 <td>
                                     <span class="badge bg-info">{{ $kategori->barang->count() }}</span>
                                 </td>
-                                <td>{{ $kategori->created_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ optional($kategori->created_at)->format('d-m-Y H:i') ?? '-' }}</td>
                                 <td>
                                     <a href="{{ route('kategori.edit', $kategori->id) }}" class="btn btn-warning btn-sm">
                                         <i class="fas fa-edit"></i> Edit
