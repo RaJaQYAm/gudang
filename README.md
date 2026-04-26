@@ -1,6 +1,6 @@
 # 📦 Aplikasi Gudang — Sistem Manajemen Inventaris
 
-Aplikasi berbasis web untuk mengelola inventaris gudang, dibangun dengan **Laravel 11**.
+Aplikasi berbasis web untuk mengelola inventaris gudang, dibangun dengan **Laravel 13**.
 
 ---
 
@@ -11,7 +11,9 @@ Pastikan sudah terinstall:
 - **PHP** versi 8.3 atau lebih baru
 - **Composer**
 - **Node.js** & **npm**
-- **MySQL** (atau database yang sudah dikonfigurasi)
+- **MySQL** (pakai XAMPP)
+- **HeidiSQL**
+- **Herd Laravel**
 
 ---
 
@@ -39,9 +41,9 @@ php artisan key:generate
 
 Buka file `.env`, lalu sesuaikan bagian ini:
 ```env
-DB_DATABASE=nama_database_kamu
+DB_DATABASE=db_test_avatar
 DB_USERNAME=root
-DB_PASSWORD=password_kamu
+DB_PASSWORD=----(tidak ada password)
 ```
 
 **5. Jalankan migrasi & seeder**
@@ -54,7 +56,7 @@ php artisan migrate --seed
 composer run dev
 ```
 
-Buka browser dan akses: **http://localhost:8000**
+Buka browser dan akses: **http://gudang.test**
 
 ---
 
