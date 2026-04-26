@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 22, 2026 at 07:48 AM
+-- Generation Time: Apr 26, 2026 at 03:08 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -34,6 +34,17 @@ CREATE TABLE `tabel_barang` (
   `kategori_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `tabel_barang`
+--
+
+INSERT INTO `tabel_barang` (`id`, `nama_barang`, `stok`, `kategori_id`) VALUES
+(2, 'Laptop', 99, 2),
+(3, 'sendok dan garpu', 10, 5),
+(4, 'pencil', 67, 3),
+(5, 'sapu', 90, 4),
+(6, 'VGA', 25, 6);
+
 -- --------------------------------------------------------
 
 --
@@ -44,6 +55,17 @@ CREATE TABLE `tabel_kategori` (
   `id` int(11) NOT NULL,
   `nama_kategori` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `tabel_kategori`
+--
+
+INSERT INTO `tabel_kategori` (`id`, `nama_kategori`) VALUES
+(4, 'Alat Kebersihan'),
+(3, 'Alat Tulis'),
+(2, 'Barang Elektronik'),
+(6, 'Komponen Komputer'),
+(5, 'Peralatan Dapur');
 
 -- --------------------------------------------------------
 
@@ -58,6 +80,15 @@ CREATE TABLE `transaksi` (
   `jumlah` int(11) NOT NULL,
   `tanggal_transaksi` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `transaksi`
+--
+
+INSERT INTO `transaksi` (`id`, `barang_id`, `user_id`, `jumlah`, `tanggal_transaksi`) VALUES
+(1, 2, 6, 1, '2026-04-23 04:22:31'),
+(2, 2, 6, 1, '2026-04-23 04:22:40'),
+(3, 2, 6, 1, '2026-04-23 13:57:00');
 
 -- --------------------------------------------------------
 
@@ -77,8 +108,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `role`) VALUES
-(5, 'admin', '123', 'admin'),
-(6, 'user', '123', 'user');
+(5, 'admin', '$2y$12$eWQDnyRlmH.S/G6McwSupOBkjCmIFOwjkkhCpvpirO11VIiJNtAHS', 'admin'),
+(6, 'user', '$2y$12$nVDN60bYj0z5Iq9iis69B.dDH.rlyopqgqGE6VDqoAqO85oCG4Kdm', 'user'),
+(7, 'sigma', '$2y$12$SvKL5U7BMdhWLSLD4U.RwuaQ46myUt6vbjVTvYm/x6uw1NgmIjeaq', 'admin');
 
 --
 -- Indexes for dumped tables
@@ -121,25 +153,25 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `tabel_barang`
 --
 ALTER TABLE `tabel_barang`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `tabel_kategori`
 --
 ALTER TABLE `tabel_kategori`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `transaksi`
 --
 ALTER TABLE `transaksi`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Constraints for dumped tables
